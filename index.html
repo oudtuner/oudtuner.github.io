@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe2">
+<title>Oud Tuner</title>
+<style>@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/J7acnpd8CGxBHp2VkaY6zp5gGDAbnCA.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;}@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/J7acnpd8CGxBHp2VkaYxzp5gGDAbnCA.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/J7acnpd8CGxBHp2VkaY_zp5gGDAb.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Archivo';font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;src:url(fonts/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxKsv4RnUPU.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Archivo';font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;src:url(fonts/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLyTOxKsv4RnUPU.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Archivo';font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;src:url(fonts/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxKsv4Rn.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2DHV2mLXgzTrc.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;}@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN36HV2mLXgzTrc.woff2) format('woff2');unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-209F,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;}@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN3oHV2mLXgzTrc.woff2) format('woff2');unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AE,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F8D0-1F8D8,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FAC6,U+1FAC8,U+1FACC-1FADD,U+1FADF-1FAEB,U+1FAEF-1FAFA,U+1FB00-1FBFF;}@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2IHV2mLXgzTrc.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2GHV2mLXgz.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+<style>:root{--paper:#f6efe2;--ink:#2a1d12;--muted:#7a6650;--line:#e3d6c0;--wood:#6b3f1f;--wood2:#8a5a33;--green:#2f8a4c;--amber:#c98a17;--red:#b8452f;--card:#fffaf1;--sans:'Archivo',-apple-system,system-ui,sans-serif;--ar:'Noto Naskh Arabic','Geeza Pro',serif;--ar-big:'Amiri','Noto Naskh Arabic',serif;}*{box-sizing:border-box;}html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent;}body{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);}[dir=rtl] body,[dir=rtl] button{font-family:var(--ar);}.top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 4px;}h1{font-size:22px;margin:0;letter-spacing:.2px;}h2{font-size:16px;margin:18px 0 6px;}main{max-width:460px;margin:0 auto;padding:0 18px 24px;}button{font:inherit;color:inherit;cursor:pointer;}.lang{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:6px 14px;font-size:14px;}.sub{font-size:18px;line-height:1.4;color:var(--muted);margin:10px 0 18px;}.start{width:100%;padding:20px;border:0;border-radius:18px;background:var(--wood);color:#fff;font-size:22px;font-weight:650;box-shadow:0 6px 18px rgba(107,63,31,.25);}.small{font-size:14px;color:var(--muted);line-height:1.45;}.warn{color:var(--red);font-weight:600;}.how ol{padding-inline-start:20px;margin:0;line-height:1.6;font-size:16px;}.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;}.preset{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 8px;text-align:center;}.preset b{display:block;font-family:var(--ar);font-size:20px;}.preset span{font-size:12px;color:var(--muted);}.preset.on{border-color:var(--wood);background:#f3e3cc;}.five{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px;}body{transition:background .18s;}body.good{background:#dfeeda;}.modes{display:flex;justify-content:space-between;gap:8px;margin-top:6px;}.modes .ghost{padding:9px 14px;white-space:nowrap;}.seg{display:flex;border-radius:999px;background:#eadfcb;padding:3px;}.seg button{border:0;background:none;border-radius:999px;min-height:40px;padding:0 16px;font-size:15px;color:var(--muted);white-space:nowrap;}.seg button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 4px rgba(42,29,18,.16);}.strings{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px;}.strings.five{grid-template-columns:repeat(5,1fr);}.str{position:relative;border:0;background:none;border-radius:12px;padding:5px 0 6px;text-align:center;min-height:72px;}.str i{display:block;font:600 11px/14px var(--sans);color:var(--muted);}.str b{display:block;font-family:var(--ar);font-size:22px;line-height:30px;}.str span{display:block;font:500 12px/16px var(--sans);font-variant-numeric:tabular-nums;color:var(--muted);}.str.now{background:var(--wood);color:#fff;}.str.now i,.str.now span{color:#f0dfc8;}.str.locked{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--wood);}body.free .str{cursor:default;}body.free.good .str.now{background:var(--green);}.goal.dim{color:var(--ink);}.str.ok:not(.now) b{color:var(--green);}.str.ok i::after{content:' ✓';color:var(--green);font-weight:800;}.str.ok.now i::after{color:#bfe6c8;}.read{display:flex;justify-content:center;align-items:baseline;gap:8px;margin-top:12px;direction:ltr;}.big{font:700 92px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-2px;}.unit{font-size:18px;color:var(--muted);}.dialbox{position:relative;margin:14px -10px 0;padding-top:40px;}.goal{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;align-items:baseline;gap:8px;direction:ltr;color:var(--green);}.goal b{font:600 24px/38px var(--ar);}.goal bdi{font:700 22px/38px var(--sans);font-variant-numeric:tabular-nums;}.dial{display:block;width:100%;height:172px;}.say{text-align:center;font-size:28px;line-height:40px;font-weight:700;min-height:40px;margin:2px 0 10px;}.say.good{color:var(--green);}.say.near{color:var(--amber);}.say.ask{font-size:21px;line-height:1.4;}.faded .big,.faded .goal{opacity:.4;}.act{min-height:60px;}.row{display:flex;gap:8px;justify-content:center;}.ghost{border:1.5px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:9px 18px;font-size:15px;}.ghost.on{border-color:var(--wood);background:#f3e3cc;}@media (max-height:600px){.big{font-size:72px;}.read{margin-top:4px;}.dial{height:124px;}.dialbox{margin-top:2px;}.str{min-height:64px;padding:2px 0;}.modes{margin-top:0;}.say{margin-bottom:4px;}}.refrow{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin-top:10px;}.tiny{border:1px solid var(--line);background:var(--card);border-radius:10px;width:44px;height:44px;font-size:18px;}@media (max-height:700px){.note{font-size:60px;}.say{font-size:22px;}}.tools{display:flex;gap:8px;align-items:center;}.icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;}.sheet{position:fixed;inset:0;background:rgba(42,29,18,.35);display:flex;align-items:flex-end;justify-content:center;z-index:10;}.sheet[hidden]{display:none;}.panel{width:100%;max-width:460px;background:var(--paper);border-radius:20px 20px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow:auto;}.phead{display:flex;justify-content:space-between;align-items:center;}.phead h2{margin:0;font-size:20px;}.panel h3{font-size:16px;margin:16px 0 4px;}.preset b{font-family:var(--ar);font-weight:600;white-space:pre;font-size:18px;}.refpresets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}.refpresets button{min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;font-size:16px;}.refpresets button.on{border-color:var(--wood);background:#f3e3cc;}.preset b{font-family:var(--ar);font-weight:600;font-size:18px;line-height:1.5;}.preset b span{display:block;}.how{padding-inline-start:20px;margin:4px 0 0;line-height:1.5;font-size:15px;}.nomic .read,.nomic .say,.nomic .dialbox,.nomic .act{display:none;}.micoff{text-align:center;padding:26px 0 18px;}.micoff p{font-size:22px;font-weight:700;margin:0 0 14px;}.micoff[hidden],.copy[hidden],.answers[hidden],.offer[hidden]{display:none;}.copy{display:block;margin:0 auto 10px;}.answers{display:flex;justify-content:center;gap:10px;}.answers:not([hidden]) ~ .row,.answers:not([hidden]) ~ .offer,.offering .row{display:none;}.answers .ghost{min-width:132px;min-height:54px;border-color:var(--wood);font-size:17px;}.answers b{font-family:var(--ar);font-size:22px;}.offer{text-align:center;}.offer p{margin:0 0 10px;font-size:16px;line-height:1.45;}.offer .ghost{margin:0 4px;}#check{direction:ltr;text-align:left;margin:14px auto 24px;max-width:560px;padding:10px 12px;border:1px solid #b9ab93;border-radius:8px;background:#fff;color:#222;font:13px/1.45 system-ui,sans-serif;}#check .bars{display:flex;align-items:flex-end;gap:2px;height:62px;margin:6px 0;}#check .bars i{flex:0 0 6px;}#check s{display:inline-block;width:10px;height:10px;margin:0 3px 0 7px;}</style>
+</head>
+<body>
+<header class="top">
+<div>
+<h1 data-t="title">Oud Tuner</h1>
+</div>
+<div class="tools">
+<button id="lang" class="lang" data-t="lang">العربية</button>
+<button id="gear" class="icon" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div>
+</header>
+<div id="sheet" class="sheet" hidden>
+<div class="panel" role="dialog" aria-modal="true">
+<div class="phead"><h2 data-t="settings"></h2><button id="closeSheet" class="icon" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<h3 id="refTitle"></h3>
+<div id="refPresets" class="refpresets"></div>
+<div class="refrow"><button id="refDown" class="tiny">−</button><span id="ref"></span><button id="refUp" class="tiny">+</button></div>
+<h3 data-t="lowTitle"></h3>
+<div id="presets" class="presets"></div>
+<label class="five"><input type="checkbox" id="five"> <span data-t="fiveOnly"></span></label>
+<h3 data-t="howTitle"></h3>
+<ol class="how"><li data-t="how2"></li><li data-t="howTurn"></li><li data-t="findPeg"></li></ol>
+</div>
+</div>
+<main>
+<section id="startView" class="view">
+<p class="sub" data-t="sub"></p>
+<button id="start" class="start" data-t="start"></button>
+<p class="small" data-t="allow"></p>
+<p id="noMic" class="warn" hidden data-t="noMic"></p>
+<button id="copy" class="ghost copy" hidden data-t="copy"></button>
+</section>
+<section id="tuneView" class="view" hidden>
+<div class="modes"><div id="mode" class="seg"><button data-m="steps" data-t="steps"></button><button data-m="free" data-t="free"></button></div><button id="hz" class="ghost"></button></div>
+<div id="strings" class="strings"></div>
+<div id="micOff" class="micoff" hidden><p data-t="micStopped"></p><button id="micBack" class="start" data-t="micAgain"></button></div>
+<div class="read"><bdi id="now" class="big">–</bdi><span class="unit" data-t="hz"></span></div>
+<div class="dialbox"><div id="goal" class="goal"></div><canvas id="dial" class="dial" aria-hidden="true"></canvas></div>
+<div id="say" class="say" data-t="pluck"></div>
+<div class="act">
+<div id="answers" class="answers" hidden></div>
+<div id="offer" class="offer" hidden><p id="offerText"></p><button id="offerYes" class="ghost on"></button><button id="offerNo" class="ghost"></button></div>
+<div class="row"><button id="auto" class="ghost" data-t="auto" hidden></button></div>
+</div>
+</section>
+</main>
+<script>(()=>{
+const EN = {
+title: ['Oud Tuner', 'The page title at the top.'],
+sub: ['Tune your oud in a minute. Pluck a string, follow the words.', 'One line under the title on the first screen.'],
+start: ['Start tuning', 'The big button on the first screen. Pressing it turns the microphone on.'],
+allow: ['Your phone will ask to use the microphone: press Allow.', 'Small line under the Start button.'],
+noMic: ['The microphone is off. Allow it in your browser settings, then press Start again.', 'Shown when the person refused the microphone or it could not open.'],
+howTitle: ['How to tune', 'Heading of the short help on the first screen.'],
+how2: ['Pluck ONE string, open (no finger on the neck), and let it ring.', 'Help step 2. "Open" means no finger pressing the string.'],
+lowTitle: ['Your two lowest strings', 'Heading over the choice of how strings 5 and 6 are tuned. Strings 1 to 4 are the same on every oud; 5 and 6 differ.'],
+fiveOnly: ['5 strings only', 'A choice for an oud that has no 6th string.'],
+stringN: ['String {n}', 'Label on each string button, e.g. "String 3". Strings are counted from the thinnest (1) to the thickest (6).'],
+pluck: ['Pluck a string', 'Big instruction when nothing is heard.'],
+pluckAgain: ['Pluck it again', 'Big instruction when the string stopped ringing (the last reading stays on screen, faded).'],
+tighten: ['Tighten a little', 'Big instruction when the string is too low: turn the peg to make the string tighter (the note goes up).'],
+tightenMore: ['Tighten more', 'Same, when the string is far too low.'],
+loosen: ['Loosen a little', 'Big instruction when the string is too high: turn the peg to make the string looser (the note goes down).'],
+loosenMore: ['Loosen more', 'Same, when the string is far too high.'],
+inTune: ['In tune', 'Big word when the string is right.'],
+notOpen: ['That is not an open string. Pluck a string with no finger on it.', 'Shown when the sound heard is far from every string.'],
+auto: ['Auto', 'Button: the page finds which string is being plucked by itself (on).'],
+allDone: ['All strings in tune. Enjoy playing!', 'Shown when every string has its tick.'],
+ref: ['Reference: A = {c} Hz', 'Small setting: the pitch everything is tuned against. 440 is the usual; some players use 432 or a lower one.'],
+settings: ['Settings', 'Title of the settings sheet (opened by the gear button): the tuning of strings 5-6 and the reference pitch.'],
+findPeg: ['Which peg? Pluck the string, then turn a peg a tiny bit while it rings: if the note moves, that is its peg.', 'Help line near the oud picture: how to find which peg belongs to the string, on any oud.'],
+hz: ['Hz', 'The unit after the reference number, as in "440 Hz".'],
+askString: ['Which string? Tap it above.', 'Big line when the sound fits two strings (a string far too low sounds like the next one far too high): the person taps the string he plucks.'],
+howTurn: ['Turn its peg until your number meets the green one.', 'Help step: the big number is the string now, the green one is the goal.'],
+askTwo: ['Which string did you pluck?', 'Big line when the sound fits two strings; their buttons stand right under it.'],
+now: ['now', 'Before the pitch heard at this moment, as in "now 124.6".'],
+goal: ['goal', 'Before the pitch the string should have, as in "goal 146.8".'],
+offer: ['Your oud sits lower. You can tune it to {c} Hz instead: less pull on the strings.', 'Shown once when nearly all strings are low together: the page offers a lower pitch for the whole oud. {c} is the pitch in Hz.'],
+offerYes: ['Use {c}', 'Button: take the lower pitch.'],
+offerNo: ['Keep {c}', 'Button: stay with the pitch as it is.'],
+steps: ['String by string', 'Left half of the switch at the top: the page knows the string, ticks it when it is right and goes to the next one by itself.'],
+free: ['Free', 'Right half of that switch: the page only shows the note and the Hz of whatever sounds, and turns green on a string.'],
+next: ['Now string {n}', 'Big line after a string got its tick: the page has moved to the next string.'],
+pluckAny: ['Pluck any string', 'Big line in Free when nothing is heard.'],
+otherString: ['That sounds like string {m}. Pluck string {n}.', 'Shown when a string was tapped ({n}) but the sound is another one ({m}).'],
+lowOther: ['This sounds like {note}. If your string {n} is {note}, choose it in the settings.', 'Shown when string 6 is set to fa but sounds like a right do or re: on many ouds that is its note, so no order is given.'],
+micStopped: ['The microphone stopped.', 'Shown while tuning when a call, another app or the sleeping phone stopped the microphone.'],
+micStuck: ['The microphone is stuck. Close {b} completely, then open the page again.', 'Instead of that line when the phone itself gives no microphone any more until the browser was closed. {b} is Safari or Chrome.'],
+micAgain: ['Turn it on again', 'The button under that line.'],
+micWait: ['Waiting for the microphone: press Allow.', 'Under the Start button when the permission question was not answered for some seconds.'],
+noMicFound: ['No microphone found. Connect one, then press Start again.', 'Under the Start button when the device has no microphone.'],
+micBusy: ['Another app is using the microphone. Close it, then press Start again.', 'Under the Start button when the microphone is taken.'],
+openIn: ['No microphone here. Open it in {b}.', 'In the window of an app like TikTok or Instagram that gives pages no microphone. {b} is Safari or Chrome.'],
+copy: ['Copy the link', 'Button under that line.'],
+copied: ['Copied', 'The button after it was pressed.'],
+lang: ['العربية', 'Button that switches the page language. In the Arabic version it should say "English".'],
+};
+const AR = {
+settings: "الإعدادات",
+findPeg: "أي مفتاح؟ اضرب الوتر ولفّ مفتاح شوي وهو يرن: إذا تحركت النغمة، هذا مفتاحه.",
+hz: "هرتز",
+title: "دوزان العود",
+sub: "دوزن عودك في دقيقة. اضرب الوتر، واتبع الكلام.",
+start: "ابدأ الدوزان",
+allow: "بيطلب منك الجوال إذن المايك: اضغط سماح.",
+noMic: "المايك مقفل. اسمح له من إعدادات المتصفح، بعدين اضغط ابدأ من جديد.",
+howTitle: "كيف تدوزن؟",
+how2: "اضرب وتر واحد مطلق (بدون ما تضغط على الزند)، وخله يرن.",
+lowTitle: "أوتار القرار (5 و 6)",
+fiveOnly: "5 أوتار بس",
+stringN: "وتر {n}",
+pluck: "اضرب وتر",
+pluckAgain: "اضربه مرة ثانية",
+tighten: "شد شوي",
+tightenMore: "شد أكثر",
+loosen: "رخّي شوي",
+loosenMore: "رخّي أكثر",
+inTune: "مضبوط!",
+notOpen: "هذا مو وتر مطلق. اضرب الوتر بدون ما تضغط عليه بأصابعك.",
+auto: "تلقائي",
+allDone: "كل الأوتار مضبوطة. عزف ممتع!",
+ref: "المرجع: لا = {c} Hz",
+howTurn: "لف مفتاحه لين يوصل رقمك للرقم الأخضر.",
+askTwo: "أي وتر ضربت؟",
+now: "الآن",
+goal: "المطلوب",
+offer: "عودك أنزل من المعتاد. تقدر تدوزنه على {c} هرتز، أخف على الأوتار.",
+offerYes: "خلها {c}",
+offerNo: "أبقى على {c}",
+askString: "أي وتر تضرب؟ اضغط عليه فوق.",
+steps: "وتر ورا وتر",
+free: "حر",
+next: "الحين وتر {n}",
+pluckAny: "اضرب أي وتر",
+otherString: "هذا صوت وتر {m}. اضرب وتر {n}.",
+lowOther: "هذا صوت {note}. إذا وتر {n} عندك {note}، اختره من الإعدادات.",
+micStopped: "المايك وقف.",
+micStuck: "المايك معلّق. سكّر {b} بالكامل، بعدين افتح الصفحة من جديد.",
+micAgain: "شغّله من جديد",
+micWait: "المايك ينتظر الإذن: اضغط سماح.",
+noMicFound: "ما فيه مايك. وصّل واحد، بعدين اضغط ابدأ من جديد.",
+micBusy: "المايك مشغول في تطبيق ثاني. سكّره، بعدين اضغط ابدأ من جديد.",
+openIn: "المايك ما يشتغل هنا. افتح الصفحة في {b}.",
+copy: "انسخ الرابط",
+copied: "انتسخ",
+lang: "English",
+};
+const NOTE_AR = { 36: 'دو', 38: 'ري', 40: 'مي', 41: 'فا', 43: 'صول', 45: 'لا', 50: 'ري', 55: 'صول', 60: 'دو' };
+const NOTES_AR = ['دو', 'دو♯', 'ري', 'مي♭', 'مي', 'فا', 'فا♯', 'صول', 'لا♭', 'لا', 'سي♭', 'سي'];
+function detect(x, sr, fMin = 55, fMax = 700) {
+let e = 0;
+for (let i = 0; i < x.length; i++) e += x[i] * x[i];
+const db = 10 * Math.log10(e / x.length + 1e-20);
+if (db < -88) return { hz: 0, clarity: 0, db };
+const D = Math.max(1, Math.round(sr / 12000)), sd = sr / D, n = Math.floor(x.length / D);
+const y = new Float32Array(n);
+for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < D; k++) s += x[i * D + k]; y[i] = s / D; }
+const tMin = Math.max(2, Math.floor(sd / fMax)), tMax = Math.min(Math.floor(sd / fMin), n >> 1), W = n - tMax;
+if (W < 32) return { hz: 0, clarity: 0, db };
+const d = new Float32Array(tMax + 2);
+let run = 0;
+for (let t = 1; t <= tMax + 1; t++) {
+let s = 0;
+for (let j = 0; j < W; j++) { const v = y[j] - y[j + t]; s += v * v; }
+run += s; d[t] = run > 0 ? (s * t) / run : 1;
+}
+let best = -1;
+for (let t = tMin; t <= tMax; t++) {
+if (d[t] < 0.15) { while (t + 1 <= tMax && d[t + 1] < d[t]) t++; best = t; break; }
+}
+if (best < 0) {
+let m = 1;
+for (let t = tMin; t <= tMax; t++) if (d[t] < m) { m = d[t]; best = t; }
+if (m > 0.45) return { hz: 0, clarity: 1 - m, db };
+}
+const clarity = 1 - d[best];
+const c = best * D, Wf = Math.min(x.length - c - D - 2, W * D);
+const dd = (t) => { let s = 0; for (let j = 0; j < Wf; j++) { const v = x[j] - x[j + t]; s += v * v; } return s; };
+let bt = c, bv = dd(c);
+for (let t = Math.max(2, c - D - 1); t <= c + D + 1; t++) { const v = dd(t); if (v < bv) { bv = v; bt = t; } }
+const a = dd(bt - 1), b = bv, g = dd(bt + 1), den = a - 2 * b + g;
+const p = den > 0 ? bt + (0.5 * (a - g)) / den : bt;
+return { hz: sr / p, clarity, db };
+}
+const midiOf = (hz, a4 = 440) => 69 + 12 * Math.log2(hz / a4);
+let win = null;
+function octaveSlip(x, sr, hz) {
+const D = Math.max(1, Math.round(sr / 12000)), N = Math.floor(x.length / D), rate = sr / D, y = new Float32Array(N);
+if (!win || win.length !== N) { win = new Float32Array(N); for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N); }
+for (let i = 0; i < N; i++) { let s = 0; for (let k = 0; k < D; k++) s += x[i * D + k]; y[i] = (s / D) * win[i]; }
+const level = (f) => { if (f > rate * 0.45) return -90; const c = 2 * Math.cos((2 * Math.PI * f) / rate); let a = 0, b = 0; for (let i = 0; i < N; i++) { const v = y[i] + c * a - b; b = a; a = v; } return 10 * Math.log10(a * a + b * b - c * a * b + 1e-10); };
+const own = (base, floor) => { let n = 0; for (const h of [1, 3, 5, 7]) { const v = level(h * base); if (v > floor && v > 8 + Math.max(level((h - 0.48) * base), level((h + 0.48) * base))) n++; } return n; };
+const l1 = level(hz), l2 = level(2 * hz), floor = Math.max(l1, l2) - 35;
+if (Math.max(level(3 * hz), level(4 * hz)) > Math.max(l1, l2) + 20) return null;
+if (own(hz / 2, floor) >= 2) return -12;
+return l2 > l1 + 8 && own(hz, floor) <= 1 ? 12 : 0;
+}
+function fold(x, sr, hz, top = 480) {
+const long = x.length > 6000, b = partials(x, sr, hz);
+if (hz * 2 < top && b(2) < (long ? -13.5 : -12.5)) return 2;
+return hz * 3 < top && b(3) < (long ? -11 : -10.5) ? 3 : 1;
+}
+const lower = (x, sr, hz) => partials(x, sr, hz / 2)(2) > -19;
+function partials(x, sr, hz) {
+const D = Math.max(1, Math.round(sr / 12000)), N = Math.floor(x.length / D), rate = sr / D, y = new Float32Array(N), P = [];
+for (let i = 0; i < N; i++) { let s = 0; for (let k = 0; k < D; k++) s += x[i * D + k]; y[i] = (s / D) * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N)); }
+for (let h = 1; h <= 12; h++) { const f = h * hz; if (f > rate * 0.45) { P.push(0); continue; } const c = 2 * Math.cos((2 * Math.PI * f) / rate); let a = 0, b = 0; for (let i = 0; i < N; i++) { const v = y[i] + c * a - b; b = a; a = v; } P.push(a * a + b * b - c * a * b); }
+return (k) => { let on = 1e-12, off = 1e-12; P.forEach((p, i) => { if ((i + 1) % k) off += p; else on += p; }); return 10 * Math.log10(off / on); };
+}
+function ringVote(v, m) {
+const S = [0, 12, -12, 19.02, -19.02], s = v.base == null ? null : S.find((k) => Math.abs(m - k - v.base) < 0.7);
+if (s == null) { v.base = m; v.n = { 0: 1 }; return m; }
+for (const k in v.n) v.n[k] *= 0.97;
+v.n[s] = (v.n[s] || 0) + 1; v.base = m - s;
+const w = +Object.keys(v.n).reduce((a, b) => (v.n[b] > v.n[a] ? b : a));
+return v.base + w;
+}
+const needle = (c) => { const a = Math.min(600, Math.abs(c)), p = a <= 20 ? (a / 20) * 0.5 : 0.5 + 0.5 * ((a - 20) / 580) ** 0.7; return Math.sign(c) * p; };
+const lens = (c) => Math.asinh(c / 25) / Math.asinh(10);
+const unneedle = (p) => { const a = Math.min(1, Math.abs(p)); return Math.sign(p) * (a <= 0.5 ? a * 40 : 20 + 580 * ((a - 0.5) * 2) ** (1 / 0.7)); };
+function steady(f, v, dt, calm = 1.4, quick = 0.09) {
+if (f.v == null || !(dt > 0)) { f.v = v; f.d = 0; return v; }
+const mixin = (hz) => 1 - Math.exp(-2 * Math.PI * hz * dt);
+f.d += ((v - f.v) / dt - f.d) * mixin(2); f.v += (v - f.v) * mixin(calm + quick * Math.abs(f.d)); return f.v;
+}
+function lowerRef(known, count, ref, presets) {
+const v = Object.values(known).filter((c) => c != null).sort((a, b) => a - b), mid = v.length % 2 ? v[v.length >> 1] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+if (v.length < 3) return null;
+const agree = v[v.length - 1] - v[0] <= 30 && mid <= -18, sunk = v.length >= count - 1 && mid <= -100;
+if (!agree && !sunk) return null;
+const hz = ref * 2 ** (mid / 1200), p = presets.filter((h) => h < ref - 2).sort((a, b) => Math.abs(a - hz) - Math.abs(b - hz))[0];
+if (p && Math.abs(1200 * Math.log2(p / hz)) <= (agree ? 12 : 60)) return p;
+return agree && hz >= 380 ? Math.round(hz) : null;
+}
+const NEAR = 48;
+function nameString(midi, all, { ticked = () => false, last = {}, first = {} } = {}) {
+const off = (s) => (midi - s.midi) * 100;
+const still = all.filter((s) => last[s.n] == null || Math.abs(off(s) - last[s.n]) <= 330), fits = (s) => off(s) <= 300 && off(s) >= -450;
+const strings = still.some(fits) ? still : all, wide = strings.length < all.length;
+let best = null, guess = null;
+for (const s of strings) {
+const c = off(s), o = c - 1200;
+if ((wide ? fits(s) : Math.abs(c) <= 260) && (!best || Math.abs(c) <= Math.abs(best.cents))) best = { s, cents: c };
+if (Math.abs(o) <= 100 && (!guess || Math.abs(o) < Math.abs(guess.cents))) guess = { s, cents: o };
+}
+const ask = (h, ...more) => ({ kind: 'ask', ...h, opts: [h.s, ...more].filter((s, i, a) => s && a.indexOf(s) === i).sort((a, b) => b.n - a.n) });
+if (!best) {
+const near = strings.filter(fits).sort((a, b) => Math.abs(off(a)) - Math.abs(off(b)));
+if (near.length) return ask({ s: near[0], cents: off(near[0]) }, near[1], guess && guess.s);
+return guess ? ask(guess) : { kind: 'far' };
+}
+const c = best.cents, tuned = ticked(best.s.n), heard = all.filter((s) => s.n !== best.s.n && first[s.n] != null).map((s) => first[s.n] * Math.sign(c));
+const alike = !tuned && heard.length >= (c < 0 ? 2 : 1) && Math.min(...heard) >= 20 && Math.abs(c) >= Math.min(...heard) - 60 && Math.abs(c) <= Math.max(...heard) + 60;
+const follows = (s, w) => { const l = last[s.n], c = off(s); return l != null && (Math.abs(c - l) <= w || (Math.abs(c - l) <= 250 && Math.abs(c) < Math.abs(l) && c * l > 0)); };
+const rival = strings.find((s) => {
+const d = off(s); if (s === best.s) return false;
+const known = follows(best.s, 100) && !follows(s, 250) && !(tuned && last[s.n] == null);
+if (c > 0) return c > NEAR && d < 0 && -d < c + 200 && !known && !alike;
+if (d <= 0 || d > 750) return false;
+if (d <= 250) return c < -15 && !(ticked(s.n) && d >= 150) && !known;
+return c < -NEAR && !alike && !(d >= 300 && known || d > 330 && ticked(s.n));
+});
+if (rival) return ask(best, rival);
+if (guess && !wide && last[best.s.n] == null && Math.abs(guess.cents) + 120 < Math.abs(c)) return ask(best, guess.s);
+return { kind: 'name', ...best };
+}
+function expected(hit, midi, want, { first = {}, last = {}, again = 0, all = [], ticked = () => false } = {}) {
+const c = (midi - want.midi) * 100, was = last[want.n];
+if (was != null && (Math.abs(c) > Math.abs(was) + 90 || Math.abs(c - was) > 330)) return hit;
+const its = hit.kind === 'name' && hit.s.n === want.n; if (c < -450 || c > 300) return hit;
+const asLow = lowToo(first, want.n, c);
+if (hit.kind === 'name' && !its && Math.abs(hit.cents) <= 35 && !asLow && again < 2) return { ...hit, instead: true };
+const up = c < -NEAR && !asLow && !(was != null && (Math.abs(c - was) <= 100 || Math.abs(c) < Math.abs(was) && c * was > 0)) && all.find((s) => { const d = (midi - s.midi) * 100; return s.n !== want.n && ticked(s.n) && d >= -100 && d <= 330; });
+return up ? { kind: 'ask', s: want, cents: c, opts: [want, up].sort((a, b) => b.n - a.n) } : { kind: 'name', s: want, cents: c };
+}
+const lowToo = (first, n, c) => Object.keys(first).some((k) => +k !== n && Math.abs(first[k] - c) <= 80);
+function otherLow(midi, s, { first = {}, last = {} } = {}) {
+const c = (midi - s.midi) * 100, was = last[s.n]; if (s.n !== 6 || s.midi < 41 || lowToo(first, s.n, c) || was != null && Math.abs(c - was) <= 100) return 0;
+return midi < 35.4 || midi > 38.6 ? 0 : midi > 37 ? 38 : 36;
+}
+function readTapped(midi, s, strings, trust = false) {
+const c = (midi - s.midi) * 100;
+const other = Math.abs(c) > 150 && strings.find((q) => q.n !== s.n && Math.abs(midi - q.midi) * 100 <= 35);
+if (other && !(trust && c < 700)) return { kind: 'other', s, other };
+return c > 700 || c < -900 ? { kind: 'far', s } : { kind: 'name', s, cents: c };
+}
+const NF = 4096; let tw = null, hw = null;
+function spectrum(x, sr) {
+const D = Math.max(1, Math.round(sr / 12000)), N = Math.min(2048, Math.floor(x.length / D)), re = new Float32Array(NF), im = new Float32Array(NF);
+if (!tw) { tw = new Float32Array(NF); for (let i = 0; i < NF / 2; i++) { tw[2 * i] = Math.cos((2 * Math.PI * i) / NF); tw[2 * i + 1] = -Math.sin((2 * Math.PI * i) / NF); } }
+if (!hw || hw.length !== N) { hw = new Float32Array(N); for (let i = 0; i < N; i++) hw[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N); }
+for (let i = 0, j = 0; i < NF; i++) { if (i < N) { let s = 0; for (let k = 0; k < D; k++) s += x[i * D + k]; re[j] = (s / D) * hw[i]; } let b = NF >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; }
+for (let l = 2; l <= NF; l <<= 1) { const h = l >> 1, st = NF / l; for (let i = 0; i < NF; i += l) for (let k = 0; k < h; k++) { const c = tw[2 * k * st], s = tw[2 * k * st + 1], u = i + k, v = u + h, a = re[v] * c - im[v] * s, b = re[v] * s + im[v] * c; re[v] = re[u] - a; im[v] = im[u] - b; re[u] += a; im[u] += b; } }
+const P = new Float32Array(900); for (let i = 0; i < P.length; i++) P[i] = 10 * Math.log10(re[i] * re[i] + im[i] * im[i] + 1e-9); return P;
+}
+function around(P) {
+const n = P.length, F = new Float32Array(n), W = 40, t = new Float32Array(27);
+for (let i = 0; i < n; i += 16) { let c = 0; for (let k = Math.max(0, i - W); k < Math.min(n, i + W); k += 3) t[c++] = P[k]; const u = t.subarray(0, c).sort(), f = u[Math.floor(c * 0.35)] + 6; F.fill(f, i, i + 16); }
+return F;
+}
+function rise(P, F, ref = null, fade = 0) { const n = P.length, E = new Float32Array(n); for (let k = 1; k < n - 1; k++) E[k] = P[k] - (ref ? Math.max(F[k], Math.max(ref[k - 1], ref[k], ref[k + 1]) + 3 - fade) : F[k]); return E; }
+function comb(P, E, sr, lo, hi, least = 20, not = [], over = 12) {
+const bin = NF / (sr / Math.max(1, Math.round(sr / 12000))), n = P.length, H = (h) => (h < 6 ? 1 : h < 9 ? 0.6 : 0.5), many = (f) => Math.max(8, Math.min(16, Math.round(1000 * bin / f))), hzOf = (m) => 440 * 2 ** ((m - 69) / 12) * bin, them = not.map(hzOf);
+const theirs = (q) => them.some((f) => { const j = Math.round(q / f); return j > 0 && Math.abs(q - j * f) < 4; });
+let c = 0, own = 0; const at = (m, div = 2) => { const f = hzOf(m); let s = 0; c = own = 0; for (let h = 1, last = many(f); h <= last; h++) { const i = Math.round(h * f); if (i >= n - 2) break; if (them.length && theirs(h * f)) continue; const e = E[i]; if (e > 0) { c++; if (h % div && e > 5) own++; s += (e < 24 ? e : 24) * H(h); } else s -= 4 * H(h); } return s; };
+let best = null; for (let m = lo; m <= hi + 1e-9; m += Math.max(0.05, 3 / hzOf(m))) { const s = at(m, over > 22 ? 4 : over > 15 ? 3 : 2); if (s > least && c >= 2 && (!best || s > best.score)) best = { score: s, midi: m, c, own }; }
+if (best) for (const [k, div] of [[24, 4], [12, 2], [19.02, 3]]) { if (best.midi - k < lo) continue; let low = null; for (let m = best.midi - k - 0.2; m < best.midi - k + 0.25; m += 0.05) { const s = at(m, div); if (own >= OWN(k) && s > 0.6 * best.score && s > least && (!low || s > low.score)) low = { score: s, midi: m, c, own }; } if (low) { best = low; break; } }
+if (!best) return null;
+const f0 = hzOf(best.midi); const L = []; let B = 0; for (let h = 1; h <= 8; h++) { let i = Math.round(h * f0); if (i >= n - 4) break; for (let g = 0; g < 3; g++) { if (P[i + 1] > P[i]) i++; else if (P[i - 1] > P[i]) i--; } if (!(E[i] > 0) || Math.abs(i - h * f0) > 3 || P[i] < P[i - 1] || P[i] < P[i + 1] || theirs(h * f0)) continue; const a = P[i - 1], b = P[i], c = P[i + 1], d = (0.5 * (a - c)) / (a - 2 * b + c || 1), w = Math.min(24, E[i]) * h; L.push([(i + d) / h, w]); B += w; }
+L.sort((a, b) => a[0] - b[0]); let u = 0; for (const [q, w] of L) { u += w; if (u >= B / 2) { best.midi = 69 + 12 * Math.log2(q / bin / 440); break; } } return best;
+}
+const OWN = (k) => k > 15 ? 5 : 3;
+const KIN = [0, 12, -12, 19.02, -19.02, 24, -24], kin = (a, b) => a != null && b != null && KIN.some((k) => Math.abs(a + k - b) < 0.7);
+const newEar = () => ({ t: -9, past: [], now: null, nowT: -9, prev: null, prevT: -9, from: 0, tr: null, cand: null, weak: null, awayT: null, lowT: null });
+function hear(E, t, x, sr, v, lo = null, hi = null, onset = false, faint = null, clear = false, loud = true) {
+let T = E.tr; if (T && onset) T.ok = false;
+const near = (a, b, w = 0.6) => a != null && b != null && Math.abs(a - b) < w;
+const stood = E.now != null && E.nowT - E.from > 0.3;
+if (T && v != null) { if (near(v, T.m)) { T.m = v; T.seen = t; T.ok = true; E.awayT = null; } else if (near(v, T.old) || kin(v, T.m)) E.awayT = null; else if (t - (E.awayT ??= t) > (kin(v, T.old) ? 0.4 : clear ? 0.03 : 0.15)) T = E.tr = null; }
+if (E.sub && v != null && near(v, E.sub.from) && t - E.sub.t < 0.15) v = null;
+if (t - E.t >= 0.06) {
+E.t = t; const P = spectrum(x, sr), ref = new Float32Array(P.length).fill(-200); let k = 0; for (const [u, Q] of E.past) if (t - u > 0.2) { k++; for (let i = 0; i < Q.length; i++) if (Q[i] > ref[i]) ref[i] = Q[i]; }
+E.past.push([t, P]); while (t - E.past[0][0] > 0.9) E.past.shift();
+const find = (R, least, not) => { const b = comb(P, R, sr, 29, 65, least, not), w = lo == null ? null : comb(P, R, sr, lo, hi, least, not); return w && (!b || w.score >= 0.75 * b.score) ? w : b; };
+const F = around(P), all = rise(P, F), sc = (R, m) => (comb(P, R, sr, m - 0.15, m + 0.15, -999) || { score: -99 }).score, top = find(all, 32); E.sub = null;
+if (!T && v != null && top && !near(top.midi, v) && sc(all, v) < 0.5 * top.score) { E.sub = { from: v, t }; v = null; }
+if (T && T.old != null) { if (near(v, T.old) || comb(P, all, sr, T.old - 0.3, T.old + 0.3, 14, [T.m])) T.oldT = t; else if (t - (T.oldT ??= t) > 0.8) T.old = null; }
+if (T && top && !kin(top.midi, T.m) && top.score > (near(top.midi, T.old) ? 3 : 2) * Math.max(8, sc(all, T.m))) { if (++T.less > 7) { T = E.tr = null; } } else if (T) T.less = 0;
+if (T && near(v, T.m - 19.02)) { const g = comb(P, all, sr, v - 0.15, v + 0.15, -999, [T.m, T.old].filter((o) => o != null && o > v + 6)); if (!g || g.c < 2) E.lowT = null; else if (t - (E.lowT ??= t) > 0.1) T = E.tr = E.lowT = null; } else E.lowT = null;
+if (T) { const up = sc(all, T.m), old = T.old != null && !kin(T.old, T.m) ? [T.old] : [], says = (m) => near(v, m) || near(faint, m), at = (m, d) => comb(P, all, sr, m - 0.15, m + 0.15, -999, old, d); let to = null;
+for (const d of [24, 19.02, 12]) { const m = T.m - d, w = says(m), g = m > 28.8 && (!near(m, T.old) || w) ? at(m, d) : null; if (g && g.own >= OWN(d) + (w ? 0 : 1) && g.score > (w ? 0.4 : 0.6) * up) { to = g.midi; break; } }
+if (to == null) for (const d of [12, 19.02]) if (T.m + d < 66 && near(v, T.m + d)) { const g = at(T.m, d); if (!g || g.own < OWN(d)) to = T.m + d; }
+if (to == null || T.to != null && !near(to, T.to)) T.oct = 0; T.to = to; if (to != null && ++T.oct > (says(to) && !T.ok ? 2 : 6)) { T.m = to; T.seen = t; T.oct = 0; T.to = null; } }
+const q = k > 1 ? find(rise(P, F, ref), 20) : null; if (q && v == null && lo != null && q.midi > hi && q.midi - 12 >= lo && q.midi - 12 <= hi && sc(all, q.midi - 12) > 0.45 * sc(all, q.midi)) q.midi -= 12;
+const was = T ? T.m : t - E.nowT < 3 ? E.now : null, rang = T ? T.old : t - E.prevT < 3 ? E.prev : null;
+if (q && (T || v == null || was != null)) {
+const same = near(q.midi, was), old = same ? rang : stood ? was : null, odd = kin(q.midi, same ? rang : was) || (near(q.midi, rang) ? q.score < 70 : kin(q.midi, rang));
+if (odd || same && (T || rang == null) || q.c < 3) {  } else if (near(q.midi, v) || E.cand && near(q.midi, E.cand.m, 0.4) && t - E.cand.t < 0.2 && (v == null || (E.cand.n = near(q.midi, E.cand.m, 0.15) ? E.cand.n + 1 : 1, E.cand.m = q.midi, E.cand.t = t, E.cand.n > 2))) { T = E.tr = { m: q.midi, t0: t - 0.1, seen: t, oct: 0, less: 0, old, ref: E.cand && t - E.cand.t < 0.2 ? E.cand.ref : ref }; E.cand = E.weak = E.awayT = null; } else if (!E.cand || E.cand.t !== t) E.cand = { m: q.midi, t, n: 1, ref };
+}
+if (T && T.seen !== t) { const g = comb(P, rise(P, F, T.ref, (t - T.t0) * 12), sr, T.m - 0.35, T.m + 0.35, 14, T.old != null && !kin(T.old, T.m) ? [T.old] : []); if (g) { T.m += (g.midi - T.m) * Math.min(1, g.score / 60); T.seen = t; } else if (t - T.seen > (T.seen - T.t0 > 0.5 ? 2.5 : 0.2)) T = E.tr = null; }
+if (!T && v == null) { const was = t - E.nowT < 1.5 ? comb(P, all, sr, E.now - 0.5, E.now + 0.5, 40) : null, w = was ? (was.score > 70 ? was : null) : loud && top && !(t - E.nowT < 3 && kin(top.midi, E.now)) ? top : null; E.weak = w ? { m: w.midi, t, n: E.weak && near(w.midi, E.weak.m, 0.4) ? E.weak.n + 1 : 1 } : null; }
+}
+const heard = (m) => { if (E.now == null || !kin(m, E.now)) { if (stood && t - E.nowT < 3) { E.prev = E.now; E.prevT = E.nowT; } E.from = t; } E.now = m; E.nowT = t; };
+if (T && t - T.seen > 0.2) return null;
+if (T) { heard(T.m); return { m: T.m, sure: true, comb: true, ok: !!T.ok }; }
+if (v != null) { heard(v); E.weak = null; return { m: v, sure: true, comb: false, ok: true }; }
+return E.weak && E.weak.n > 1 && t - E.weak.t < 0.15 ? { m: E.weak.m, sure: false, comb: true } : null;
+}
+const $ = (id) => document.getElementById(id);
+const store = { get: (k, d) => { try { const v = localStorage.getItem('oudTune.' + k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
+set: (k, v) => { try { localStorage.setItem('oudTune.' + k, JSON.stringify(v)); } catch (_) {} } };
+let lang = new URLSearchParams(location.search).get('lang') || store.get('lang', 'ar');
+const UA = navigator.userAgent, IN_APP = /musical_ly|Bytedance|ByteLocale|trill_|TikTok|Instagram|FBAN|FBAV|FB_IAB|Snapchat/i.test(UA), BROWSER = /Android/i.test(UA) ? 'Chrome' : 'Safari';
+const HAS_AR = Object.keys(AR).length > 0;
+if (!HAS_AR) lang = 'en';
+const tr = (k, vars = {}) => String((lang === 'ar' && AR[k]) || EN[k][0]).replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? '');
+function applyLang() {
+document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = tr(el.dataset.t, { b: BROWSER }); });
+$('lang').textContent = lang === 'ar' ? 'English' : 'العربية';
+$('lang').hidden = !HAS_AR;
+document.title = tr('title'); shown = {}; st.word = null; $('answers').dataset.k = ''; paintAnswers(); paintOffer(); renderPresets(); renderStrings(); paintRef();
+}
+$('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; store.set('lang', lang); applyLang(); };
+const TOP = [{ n: 1, midi: 60, en: 'C' }, { n: 2, midi: 55, en: 'G' }, { n: 3, midi: 50, en: 'D' }, { n: 4, midi: 45, en: 'A' }];
+const PRESETS = [
+{ id: 'fa-do', s5: 41, s6: 36, en: 'Arabic' }, { id: 'sol-fa', s5: 43, s6: 41, en: 'Egyptian' },
+{ id: 'fa-re', s5: 41, s6: 38, en: 'Bayati bass' }, { id: 'sol-re', s5: 43, s6: 38, en: 'Traditional' },
+];
+const LAT = { 36: 'C', 38: 'D', 40: 'E', 41: 'F', 43: 'G' };
+let preset = PRESETS.find((p) => p.id === store.get('preset', 'fa-do')) || PRESETS[0];
+let five = store.get('five', false);
+const strings = () => [...TOP, { n: 5, midi: preset.s5, en: LAT[preset.s5] }, ...(five ? [] : [{ n: 6, midi: preset.s6, en: LAT[preset.s6] }])];
+function renderPresets() {
+const pair = (p) => `<span>${tr('stringN', { n: 5 })}: ${NOTE_AR[p.s5]}</span>${five ? '' : `<span>${tr('stringN', { n: 6 })}: ${NOTE_AR[p.s6]}</span>`}`;
+$('presets').innerHTML = PRESETS.map((p) => `<button class="preset${p === preset ? ' on' : ''}" data-p="${p.id}"><b>${pair(p)}</b>${lang === 'ar' ? '' : `<span>${p.en}</span>`}</button>`).join('');
+$('five').checked = five;
+}
+$('presets').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; preset = PRESETS.find((p) => p.id === b.dataset.p); store.set('preset', preset.id); renderPresets(); newTuning(); };
+$('five').onchange = () => { five = $('five').checked; store.set('five', five); renderPresets(); newTuning(); };
+const done = new Set();
+function newTuning() { const same = (s) => (s && strings().find((q) => q.n === s.n)) || null; done.clear(); st.last = {}; st.first = {}; setMode({ kind: 'name' }); locked = same(locked); cur = same(cur); st.want = same(st.want); st.ringing = false; st.tickT = null; st.lastTick = null; snapNext(); st.disp = null; renderStrings(); }
+let locked = null, cur = null, ref = store.get('ref', 440);
+const st = { ring: [], slope: 0, moveShown: -9, disp: null, target: null, lastVoiced: -9, onsetT: -9, pluck: [], lastPluck: {}, goodSince: null, dbs: [], floor: -70, heardOnce: false, sw: null,
+mode: 'name', oddT: null, nameT: null, fresh: true, last: {}, first: {}, slip: 0, doubt: false, nameN: 0, five: [], lockAt: -9, asked: false, askT: -9, warned: 0, shownT: -9, midi: null, midiT: -9 };
+st.want = null; st.f = { m: null, five: [], vote: {}, show: {} }; st.quiet = []; st.box = null; st.word = null; st.show = {}; st.vote = {}; st.hz = 0; st.opts = []; st.noOffer = new Set(); st.offer = null;
+window.tuneState = st;
+const goalHz = (s) => ref * 2 ** ((s.midi - 69) / 12);
+let mode = store.get('mode', 'steps');
+function setWay(m) {
+mode = m; store.set('mode', m); document.body.classList.toggle('free', m === 'free'); for (const b of $('mode').children) { b.classList.toggle('on', b.dataset.m === m); b.setAttribute('aria-pressed', b.dataset.m === m); }
+locked = null; st.asked = false; setMode({ kind: 'name' }); st.f = { m: null, five: [], vote: {}, show: {} }; st.cell = null; st.midi = null; st.hz = 0; st.ringing = false; st.tickT = null; shown = {}; st.word = null; $('now').style.color = ''; $('goal').classList.remove('dim'); snapNext(); st.disp = null; st.show = {}; st.offer = null; paintOffer();
+if (m === 'steps' && cur && done.has(cur.n)) { st.want = nextOf(cur.n); cur = st.want || cur; } renderStrings();
+}
+$('mode').onclick = (e) => { const b = e.target.closest('[data-m]'); if (b && b.dataset.m !== mode) setWay(b.dataset.m); };
+function nextOf(n) {
+const L = strings().filter((s) => !done.has(s.n) && s.n !== n), dir = st.lastTick != null && st.lastTick !== n ? Math.sign(n - st.lastTick) : 0, by = (a, b) => Math.abs(a.n - n) - Math.abs(b.n - n) || a.n - b.n;
+return L.filter((s) => dir && Math.sign(s.n - n) === dir).sort(by)[0] || L.sort(by)[0] || null;
+}
+function goOn() { const n = cur.n; st.want = nextOf(n); st.lastTick = n; st.tickT = null; if (!st.want) { renderStrings(); return; } cur = st.want; locked = null; st.asked = false; st.again = 0; snapNext(); st.disp = null; st.show = {}; st.ringing = true; st.ringMidi = st.midi; st.newT = null; st.word = null; renderStrings(); }
+function renderStrings() {
+const list = strings(), lit = mode === 'free' ? st.cell : cur && cur.n;
+$('strings').className = 'strings' + (five ? ' five' : '');
+$('strings').innerHTML = list.map((s) => `<button class="str${lit === s.n ? ' now' : ''}${locked && locked.n === s.n ? ' locked' : ''}${mode !== 'free' && done.has(s.n) ? ' ok' : ''}" data-n="${s.n}" aria-label="${tr('stringN', { n: s.n })}"><i>${s.n}</i><b>${NOTE_AR[s.midi]}</b><span>${goalHz(s).toFixed(1)}</span></button>`).join('');
+$('auto').hidden = !locked;
+}
+$('strings').onclick = (e) => {
+const b = e.target.closest('[data-n]'); if (!b || mode === 'free') return;
+st.ringing = false; st.tickT = null;
+const s = strings().find((x) => x.n === +b.dataset.n);
+st.asked = st.mode === 'ask' && !locked;
+if (st.asked) done.delete(s.n);
+locked = locked && locked.n === s.n ? null : s; cur = locked || cur; setMode({ kind: 'name' }); st.warned = 0; st.lockAt = clock(); st.goodSince = null;
+snapNext(); st.disp = null;
+if (locked && ctx && st.midi != null && clock() - st.midiT < 20) { const h = readTapped(st.midi, locked, strings()); if (h.kind === 'name' && !otherLow(st.midi, s, st)) { st.disp = st.target = h.cents; if (st.asked) { st.last[s.n] = h.cents; st.first[s.n] ??= h.cents; } } }
+if (st.asked) { locked = null; st.asked = false; st.fresh = false; if (st.want) st.want = s; offerRef(); }
+renderStrings();
+};
+$('answers').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b) $('strings').querySelector(`[data-n="${b.dataset.n}"]`).click(); };
+$('auto').onclick = () => { locked = null; st.asked = false; setMode({ kind: 'name' }); renderStrings(); };
+$('gear').onclick = () => { $('sheet').hidden = false; };
+$('closeSheet').onclick = () => { $('sheet').hidden = true; };
+$('sheet').onclick = (e) => { if (e.target === $('sheet')) $('sheet').hidden = true; };
+const REFS = [440, 432, 415, 400, 392, 390];
+function paintRef() {
+const hz = `<bdi>${ref} ${tr('hz')}</bdi>`;
+$('hz').innerHTML = lang === 'ar' ? `${NOTE_AR[45]} = <bdi>${ref}</bdi> ${tr('hz')}` : `A = ${ref} Hz`; $('refTitle').innerHTML = tr('ref', { c: '@@' }).replace(/@@\s*Hz/, hz); $('ref').innerHTML = hz;
+$('refPresets').innerHTML = REFS.map((h) => `<button data-r="${h}" class="${h === ref ? 'on' : ''}">${h}</button>`).join('');
+}
+function setRef(h) {
+h = Math.max(380, Math.min(460, h)); if (h === ref) return;
+const d = 1200 * Math.log2(ref / h), last = {}, first = {}; for (const n in st.last) last[n] = st.last[n] + d; for (const n in st.first) first[n] = st.first[n] + d;
+const s = cur, now = st.disp == null ? null : st.disp + d;
+ref = h; newTuning(); if (s && now != null) { cur = s; st.fresh = false; st.target = st.disp = now; st.calm = {}; snapPending = false; renderStrings(); }
+st.last = last; st.first = first; st.vote = {}; st.offer = null; store.set('ref', ref); paintRef(); paintOffer();
+}
+$('refPresets').onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) setRef(+b.dataset.r); };
+$('refDown').onclick = () => setRef(ref - 1);
+$('refUp').onclick = () => setRef(ref + 1);
+$('hz').onclick = () => { $('sheet').hidden = false; };
+function offerRef() { const h = done.size > 1 ? null : lowerRef(st.last, strings().length, ref, REFS); st.offer = h && !st.noOffer.has(h) ? h : null; paintOffer(); }
+function paintOffer() { $('offer').hidden = !st.offer; document.body.classList.toggle('offering', !!st.offer); if (!st.offer) return; $('offerText').textContent = tr('offer', { c: st.offer }); $('offerYes').textContent = tr('offerYes', { c: st.offer }); $('offerNo').textContent = tr('offerNo', { c: ref }); }
+$('offerYes').onclick = () => { if (st.offer) setRef(st.offer); };
+$('offerNo').onclick = () => { st.noOffer.add(st.offer); st.offer = null; paintOffer(); };
+let ctx = null;
+const TAPE = 32768, LONG = 8192, LOOK = 1 / 60;
+let an = null, tape = new Float32Array(TAPE), buf = null, raf = 0, stream = null, src = null, mute = null, off = false, heardTo = null, shift = 0, going = false;
+const soon = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise((ok) => setTimeout(ok, ms))]);
+const engine = () => new (window.AudioContext || window.webkitAudioContext)();
+const clock = () => (ctx ? ctx.currentTime + shift : 0);
+function useEngine(e) {
+shift = ctx ? clock() - e.currentTime : 0; const old = ctx; ctx = e; an = null; heardTo = null; st.ear = newEar();
+e.onstatechange = () => { if (ctx !== e) return; note('sound engine ' + e.state); if (e.state !== 'running' && e.state !== 'closed' && !document.hidden) e.resume().catch(() => {}); };
+if (old) try { old.close().catch(() => {}); } catch (_) {}
+}
+async function newEngine() { const e = engine(); await soon(e.resume(), 800); if (e.state === 'running') { did.engine++; useEngine(e); return true; } try { e.close().catch(() => {}); } catch (_) {} return false; }
+function wire() {
+if (src) try { src.disconnect(); } catch (_) {}
+if (!an) { const a = ctx.createAnalyser(); a.fftSize = TAPE; a.smoothingTimeConstant = 0; a.channelCount = 1; a.channelCountMode = 'explicit'; a.channelInterpretation = 'discrete'; mute = ctx.createGain(); mute.gain.value = 0; if (a.connect) { a.connect(mute); mute.connect(ctx.destination); } an = a; }
+src = ctx.createMediaStreamSource(stream); src.connect(an); heardTo = st.fillT = null;
+}
+let opening = null, openT = 0, gen = 0, ended = false, paused = false; const mics = new Set(), did = { open: 0, close: 0, wake: 0, engine: 0 };
+const track = () => (stream && stream.getAudioTracks ? stream.getAudioTracks()[0] : null), gone = () => !src || ended || (track() || {}).readyState === 'ended';
+const letGo = (m) => { try { for (const k of m.getAudioTracks()) { k.onended = k.onmute = k.onunmute = null; k.stop(); did.close++; } } catch (_) {} mics.delete(m); };
+function openMic(anew = false, fresh = false) {
+const n = performance.now(); if (ctx) ctx.resume().catch(() => {});
+if (opening && n - openT < 8000) return opening;
+if (!anew && !gone()) { note('the open mic is used'); return soon(ctx.resume(), 800).then(awake); }
+openT = n; const p = openOne(fresh, ++gen).finally(() => { if (opening === p) opening = null; }); return (opening = p);
+}
+async function openOne(fresh, id) {
+const t0 = performance.now(), again = did.open > 0; for (const m of [...mics]) letGo(m); if (src) try { src.disconnect(); } catch (_) {} src = null;
+if (!ctx || ctx.state === 'closed') useEngine(engine()); else if (fresh) await newEngine();
+await soon(ctx.resume(), 800);
+if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name: 'NoApi' };
+const got = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+did.open++; if (id !== gen) { letGo(got); return opening; }
+stream = got; mics.add(got); ended = paused = false;
+for (const k of got.getAudioTracks ? got.getAudioTracks() : []) {
+k.onended = () => { if (stream === got) { ended = true; note('mic ENDED by the device'); } };
+k.onmute = () => { if (stream === got && !paused) { paused = true; note('mic PAUSED by the device'); } };
+k.onunmute = () => { if (stream === got) { paused = false; calmT = performance.now(); note('mic goes on'); } };
+}
+wire(); soon(ctx.resume(), 800);
+calmT = performance.now(); note(`mic open${again ? ' again' : ''} in ${Math.round(calmT - t0)} ms`);
+Object.assign(st, { quiet: [], box: null, dbs: [], floor: -60, ear: newEar() });
+awake(); if (!going) { going = true; raf = requestAnimationFrame(picture); window.setInterval?.(beat, 25); }
+}
+function micNote(k) {
+$('noMic').hidden = !k; $('copy').hidden = k !== 'openIn'; if (!k) return;
+$('noMic').dataset.t = k; $('noMic').textContent = tr(k, { b: BROWSER }); $('copy').textContent = tr('copy');
+}
+$('start').onclick = async () => {
+micNote(null); const slow = setTimeout(() => micNote(IN_APP ? 'openIn' : 'micWait'), 5000);
+try { await openMic(); $('startView').hidden = true; $('tuneView').hidden = false; micNote(null); }
+catch (e) { const n = (e && e.name) || ''; micNote(stuck(e) ? 'micStuck' : IN_APP || n === 'NoApi' ? 'openIn' : n === 'NotFoundError' ? 'noMicFound' : n === 'NotReadableError' || n === 'AbortError' ? 'micBusy' : 'noMic'); }
+clearTimeout(slow);
+};
+$('copy').onclick = async () => {
+const url = location.href.split(/[?#]/)[0]; let ok = false;
+try { await navigator.clipboard.writeText(url); ok = true; } catch (_) { const i = document.createElement('textarea'); i.value = url; document.body.append(i); i.select(); try { ok = document.execCommand('copy'); } catch (_) {} i.remove(); }
+$('copy').textContent = ok ? tr('copied') : url;
+};
+const LATE = 12.5; let soundT = 0, flowT = 0, print = 0, calmT = 0, moveT = 0, wasT = -1, tryT = 0, tries = 0, naps = 0, rung = 0, late = 0, badT = null, busy = false;
+const asleep = () => !!ctx && !gone() && ctx.state !== 'running' && ctx.state !== 'closed';
+for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, () => { if (asleep() && !$('tuneView').hidden) { note('touch: wake the engine'); ctx.resume().catch(() => {}); } }, { capture: true, passive: true });
+function care() {
+const n = performance.now(); if (!ctx || document.hidden || $('tuneView').hidden) { calmT = n; return; }
+if (ctx.currentTime !== wasT) { wasT = ctx.currentTime; moveT = n; }
+if (busy || opening) return;
+if (gone()) {
+badT ??= n; if (n - badT > 3000) micOff(true);
+if (n - tryT >= [0, 500, 1200, 2500, 5000, 10000][Math.min(5, tries)]) { tryT = n; tries++; note('repair: open the mic'); mend(openMic(true)); } return;
+}
+const s = (n - Math.max(soundT, calmT)) / 1000, stands = n - moveT > 300 || st.why === 'same'; if (s < 0.25) return;
+if (ctx.state !== 'running') {
+st.why = 'clock'; if (s > 1) micOff(true); if (n - tryT < 1000) return; tryT = n;
+if (ctx.state === 'closed' || ++naps === 8 || naps % 30 === 0) { note('repair: a new engine'); mend(renew()); } else { did.wake++; mend(soon(ctx.resume(), 400)); } return;
+}
+if (n - moveT > 300) st.why = 'clock'; if (s > (stands || paused ? 3 : 5)) micOff(true);
+if (!paused && rung === 0 && s > (stands ? 1 : 3)) { rung = 1; note(`${s.toFixed(0)} s nothing: engine off and on`); did.wake++; mend(soon(ctx.suspend?.(), 400).then(() => soon(ctx.resume(), 800))); }
+else if (!paused && rung === 1 && s > (stands ? 3 : 7)) { rung = 2; note('repair: a new engine'); mend(renew()); }
+else if (s > LATE * 2 ** late) { late++; note(`${s.toFixed(0)} s nothing: open the mic again`); mend(openMic(true)); }
+}
+async function renew() { if (!(await newEngine()) && ctx.state === 'closed') return; try { an.disconnect(); mute.disconnect(); } catch (_) {} an = null; wire(); }
+function mend(p) { busy = true; soon(p.catch((e) => { note('mic refused: ' + ((e && e.name) || e)); stuck(e); }), 20000).then(() => { busy = false; }); }
+function stuck(e) { const v = /AVAudioSession/i.test((e && e.message) || ''); if (v) tries = 5; const p = $('micOff').querySelector('p'); if (p) { p.dataset.t = v ? 'micStuck' : 'micStopped'; p.textContent = tr(p.dataset.t, { b: BROWSER }); } return v; }
+function healthy() { if (badT != null || off || tries || rung || naps || late) { if (off || rung || tries) note('sound is back'); badT = null; tries = naps = rung = late = 0; micOff(false); } }
+function micOff(v) { if (off === v) return; off = v; $('micOff').hidden = !v; document.body.classList.toggle("nomic", v); }
+$('micBack').onclick = () => { note('button: open again'); tries = 1; tryT = performance.now(); mend((async () => { if (asleep()) { await soon(ctx.resume(), 800); if (ctx.state === 'running') return; } await openMic(true, true); })()); };
+async function awake() { try { await navigator.wakeLock.request('screen'); } catch (_) {} }
+document.addEventListener('visibilitychange', () => { note(document.hidden ? 'page left' : 'page back'); if (document.hidden || !ctx) return; if (ctx.state !== 'running') ctx.resume().catch(() => {}); calmT = performance.now(); badT = null; tries = naps = rung = late = 0; tryT = 0; heardTo = st.fillT = null; awake(); });
+function listen(least = 0.012) {
+if (!ctx || !an || document.hidden) return;
+const t = clock(), sr = ctx.sampleRate, most = (TAPE - LONG) / sr, n = performance.now(); let gap = heardTo == null ? LOOK : t - heardTo; if (gap < least) return;
+an.getFloatTimeDomainData(tape); let p = 0, f = 0; for (let i = TAPE - 1024; i < TAPE; i++) { const v = tape[i]; p += v * v; f += v * (i & 255); }
+if (!p) { heardTo = t; st.fillT = null; st.why = 'zero'; return; }
+if (f === print) { if (n - soundT > 300) st.why = 'same'; return; }
+if (n - soundT > 250) { if (soundT) stat.hole = Math.max(stat.hole, n - Math.max(soundT, calmT)); flowT = n; } print = f; soundT = n; if (n - flowT > 250) healthy();
+if (gap > most) { stat.lost += gap - most; gap = most; } stat.late = Math.max(stat.late, gap);
+const k = Math.max(1, Math.min(6, Math.round(gap / LOOK)));
+for (let i = 1; i <= k; i++) { const at = t - gap + (gap * i) / k, e = TAPE - Math.round((t - at) * sr); buf = tape.subarray(e - LONG, e); safe(() => { look(at, Math.min(0.1, gap / k)); net(at); }); }
+heardTo = t;
+}
+st.nets = 0; st.net = null; st.loudT = null;
+function net(t) {
+const db = st.dbs.length ? st.dbs[st.dbs.length - 1][1] : -200, okT = mode === 'free' ? st.f.t ?? -9 : st.ringing ? st.lastVoiced : st.shownT;
+if (okT === t) st.net = null; if (db < Math.max(-76, st.floor + 12)) { st.loudT = null; return; }
+if (t - (st.loudT ??= t) < 1 || t - okT < 1) return;
+const r = detect(buf, ctx.sampleRate), m = r.hz && r.clarity > 0.7 ? midiOf(r.hz, ref) : null, L = (st.netL = [...(st.netL || []).slice(-7), m]);
+if (L.length < 8 || L.some((v) => v == null || Math.abs(v - m) > 0.4)) return;
+if (!st.net) { st.nets++; snapNext(); st.ear = newEar(); st.ringing = false; st.newT = null; st.f.m = null; if (st.mode !== 'name') setMode({ kind: 'name' }); } st.net = { hz: r.hz, t };
+}
+const bare = (t) => (st.net && t - st.net.t < 0.5 && t - (st.heardT ?? -9) > 0.12 ? st.net.hz : 0);
+function safe(f) { try { f(); } catch (e) { if (st.errors++ < 5) note('ERROR ' + e.message); snapNext(); st.ear = newEar(); st.ringing = false; } }
+st.errors = 0;
+let picT = 0;
+function picture() {
+raf = requestAnimationFrame(picture); const n = performance.now(); if (picT) { stat.gap = Math.max(stat.gap, n - picT); stat.pics++; } picT = n;
+listen(); care(); tally(); if (ctx && !document.hidden) safe(() => { const t = clock(); if (mode === 'free') drawNotes(t, Math.min(0.1, Math.max(0, t - (st.paintT ?? t)))); else drawString(t); st.paintT = t; });
+}
+function beat() { if (document.hidden) return; listen(0.03); if (performance.now() - picT > 250) { cancelAnimationFrame(raf); picture(); } }
+const paint = () => {}, paintFree = paint;
+const VERSION = '24 Dec, 6', CHECK = new URLSearchParams(location.search).has('check'), T0 = performance.now(), events = [], stat = { hole: 0, lost: 0, late: 0, gap: 0, pics: 0, from: 0 }; let box = null, secs = [];
+function note(w) { const s = ((performance.now() - T0) / 1000).toFixed(1); events.push(s + 's ' + w); if (events.length > 60) events.shift(); if (CHECK) paintCheck(); }
+function tally() {
+if (!CHECK) return; const s = Math.floor((performance.now() - T0) / 1000); if (!box || box.s !== s) { if (box) secs.push(box); if (secs.length > 60) secs.shift(); box = { s, db: -200, floor: st.floor || -60, n: {} }; paintCheck(); }
+const w = !stream || !an ? 'closed' : gone() || paused && performance.now() - soundT > 250 ? 'dead' : st.why === 'same' ? 'clock' : st.why || 'quiet'; box.n[w] = (box.n[w] || 0) + 1;
+}
+const WHY = { read: ['#2f8a4c', 'read'], waits: ['#7fb98f', 'waits for the next string'], two: ['#c98a17', 'two strings at once'], unclear: ['#e0662b', 'loud, no clear note'], quiet: ['#b9ab93', 'quiet'], zero: ['#c21f1f', 'NOTHING from the mic'], dead: ['#7a0d0d', 'mic paused or ended'], clock: ['#5b2bc2', 'sound engine stopped'], closed: ['#000', 'no mic'] };
+function paintCheck() {
+let e = $('check'); if (!e) { e = document.createElement('div'); e.id = 'check'; document.body.append(e); }
+const k = stream && stream.getAudioTracks ? stream.getAudioTracks()[0] : null, g = k && k.getSettings ? k.getSettings() : {}, os = (navigator.userAgent.match(/Version\/[\d.]+|CriOS\/[\d.]+|Chrome\/[\d.]+/) || ['?'])[0], yn = (v) => (v == null ? '?' : v ? 'ON' : 'off');
+e.innerHTML = `<b>CHECK ${VERSION}</b> ${os}, ${navigator.maxTouchPoints > 1 ? 'touch' : 'no touch'}${IN_APP ? ', inside an app' : ''}<br>${mics.size} mic open: ${k ? k.readyState + (k.muted ? ', PAUSED' : ', open') : 'none'}, engine ${ctx ? ctx.state + ' ' + ctx.sampleRate : 'none'}, mic rate ${g.sampleRate || '?'}, echo ${yn(g.echoCancellation)}, noise ${yn(g.noiseSuppression)}, gain ${yn(g.autoGainControl)}<div class="bars">${secs.map((b) => { const w = Object.entries(b.n).sort((x, y) => y[1] - x[1])[0]; return `<i style="height:${Math.max(4, Math.min(60, (b.db + 90) * 0.9)).toFixed(0)}px;background:${WHY[w ? w[0] : 'quiet'][0]}"></i>`; }).join('')}</div><div>${Object.values(WHY).map((w) => `<s style="background:${w[0]}"></s>${w[1]}`).join(' ')}</div>loudest ${secs.length ? secs[secs.length - 1].db.toFixed(0) : '?'} dB, room ${(st.floor || 0).toFixed(0)} dB<br>${st.stats()}<br>${events.slice(-7).map((x) => x.replace(/[<&]/g, '')).join('<br>')}`;
+}
+st.stats = () => `${(stat.pics / Math.max(1, (performance.now() - T0) / 1000 - stat.from)).toFixed(0)} pictures/s, longest gap ${(stat.gap / 1000).toFixed(2)} s | sound read at most ${stat.late.toFixed(2)} s late, lost ${stat.lost.toFixed(1)} s | longest without sound from the mic ${(stat.hole / 1000).toFixed(1)} s | the page opened the mic ${did.open}x, closed ${did.close}x, woke the engine ${did.wake}x, new engine ${did.engine}x, errors ${st.errors}`;
+if (CHECK) paintCheck();
+function stands(t, m) { const S = st.stand ||= { m, t, n: 0 }, gap = t - (st.heardT ?? -9); if (gap > 1.5 || gap > 0.15 && S.n < 0.3 || Math.abs(m - S.m) > (gap > 0.15 ? 0.9 : 0.2)) { S.n = 0; S.m = m; S.t = t; } else { S.n += Math.min(gap, 0.1); if (t - S.t > 0.1) { S.m = m; S.t = t; } } st.stood = S.n; }
+let snapPending = true;
+function snapNext() { snapPending = true; st.upT = null; st.roll = st.changed = false; st.octN = 0; st.asking1 = false; st.vote = {}; st.clear = 0; st.ring = []; st.five = []; st.oddT = st.nameT = null; st.fresh = true; st.doubt = false; }
+const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[s.length >> 1] : 0; };
+function look(t, dt) {
+const now = buf.subarray(buf.length - 4096); let r = detect(now, ctx.sampleRate);
+st.dbs.push([t, r.db]); while (st.dbs.length && t - st.dbs[0][0] > 0.12) st.dbs.shift();
+const before = st.dbs[0][1], box = Math.floor(t * 2), Q = st.quiet, lv = Math.max(-100, r.db);
+if (t - (st.fillT ??= t) < 0.2) {  } else if (st.box !== box) { st.box = box; Q.push(lv); if (Q.length > 16) Q.shift(); } else Q[Q.length - 1] = Math.min(Q[Q.length - 1], lv);
+st.floor = Math.min(-60, ...Q);
+const same = r.hz > 0 && st.midi != null && t - st.lastVoiced < 0.4 && [0, 12, -12, 19.02].some((k) => Math.abs(midiOf(r.hz, ref) + k - st.midi) < 0.6);
+let sounding = r.hz > 0 && (r.clarity > 0.8 && r.db > Math.max(-82, st.floor + 9) || same && r.clarity > 0.56 && r.db > Math.max(-90, st.floor + 2));
+const back = sounding && st.midi != null && t - st.lastVoiced < 2.5 && [0, 12, 19.02].some((k) => Math.abs(midiOf(r.hz, ref) + k - st.midi) < 0.7);
+const onset = t - st.onsetT > 0.12 && ((r.db > before + 6 && r.db > Math.max(-78, st.floor + 12)) || (sounding && t - st.lastVoiced > 0.25 && !back));
+st.why = r.db < -190 ? 'zero' : sounding ? 'read' : r.db > Math.max(-82, st.floor + 9) ? 'unclear' : 'quiet'; if (box) { box.db = Math.max(box.db, r.db); box.floor = st.floor; }
+const early = onset ? 0 : t - st.onsetT, sr = ctx.sampleRate, real = sounding && early > 0.09 ? octaveSlip(now, sr, r.hz) : 0, long = early > 0.17 ? buf : now, up = mode === 'free' ? 900 : 480;
+const k = sounding && early > 0.09 ? fold(long, sr, r.hz, up) : 1; let slip = k > 1 ? 12 * Math.log2(k) : real === -12 && lower(long, sr, r.hz) ? -12 : 0;
+const w = mode === 'free' ? null : locked || (st.want && !done.has(st.want.n) ? st.want : null), a4 = 12 * Math.log2(ref / 440); let H = hear(st.ear, t, buf, sr, sounding && real !== null ? midiOf(r.hz) + slip : null, w && w.midi + a4 - 5, w && w.midi + a4 + 3, onset, r.hz > 0 && r.clarity > 0.5 ? midiOf(r.hz) : null, r.clarity > 0.85, r.db > Math.max(-82, st.floor + 9));
+if (H && !H.sure && r.db < Math.min(...Q) + 3) H = null;
+if (H && H.comb) { r = { hz: 440 * 2 ** ((H.m - 69) / 12), clarity: H.sure ? 0.95 : 0.85, db: r.db }; slip = 0; sounding = true; } else if (!H) sounding = false; else slip = H.m - midiOf(r.hz);
+const comb = !!H && H.comb; if (sounding) { st.why = 'read'; (st.raw ||= []).push(r.hz * 2 ** (slip / 12)); if (st.raw.length > 3) st.raw.shift(); if (st.raw.length > 2 && Math.abs(Math.log2(st.raw[2] / st.raw[1])) < 0.02) st.raw[0] = st.raw[1]; st.hz = median(st.raw); stands(t, midiOf(st.hz)); st.heardT = t; if (comb && !H.ok && (!(w && Math.abs(H.m - w.midi - a4) < 5) || strings().some((s) => Math.abs(H.m - 12 - s.midi - a4) < 3.5))) { st.stand = null; st.stood = 0; } }
+if (mode === 'free') { free(t, dt, r, sounding, onset, slip, comb, !!H && H.ok); return; }
+if (onset) st.ringing = false;
+else if (st.ringing) {
+if (sounding) { st.lastVoiced = t; st.why = 'waits'; const v = midiOf(r.hz, ref) + slip, was = st.ringMidi, other = was != null && r.clarity > 0.9 && !(comb ? [0] : [0, 12, -12, 19.02, -19.02]).some((k) => Math.abs(v + k - was) < (comb ? 0.6 : 0.8));    if (!other) st.newT = null; else if (t - (st.newT ??= t) > 0.12 || comb) { st.ringing = false; st.newT = null; st.onsetT = t - 0.12; snapNext(); } }
+if (st.ringing) { paint(t); return; }
+}
+if (onset) { st.onsetT = t; if (st.mode === 'other') st.warned++; if (st.mode === 'name' && cur && st.disp != null && !st.fresh && t - st.shownT < 1.5 && Math.abs((st.midi - (locked || cur).midi) * 100 - st.target) < 90) {    st.roll = true; st.awayT = null; } else snapNext(); }
+if (onset && st.asked && locked && done.has(locked.n)) { locked = null; st.asked = false; renderStrings(); }
+if (sounding) {
+const list = strings(), since = t - st.onsetT, raw = midiOf(r.hz, ref); st.lastVoiced = t;
+if (st.fresh && since < 0.3 && st.want && !locked && st.ringMidi != null && Math.abs(raw + slip - st.ringMidi) < 0.6) { st.five = []; st.vote = {}; paint(t); return; }
+if (!slip !== !st.slip && since < 0.2) { st.five = []; st.vote = {}; }
+if (slip < 0) st.doubt = true;
+if (since > 0.05) st.clear = Math.max(st.clear || 0, r.clarity);
+if (st.roll) {
+const m = [slip, 0, 12, 19.02, -12].map((o) => raw + o).find((v) => Math.abs(v - st.midi) < (cur && done.has(cur.n) && st.want && st.want.n !== cur.n ? 0.45 : 0.9)), judged = since > 0.17 && r.clarity > 0.65, other = judged && Math.abs(raw + slip - st.midi) > 0.9; if (judged) st.octN = Math.max(0, (st.octN || 0) + (other ? dt : -dt));
+if (m == null) { if (r.clarity < 0.8) { paint(t); return; } st.awayT ??= t; if (t - st.awayT > 0.045 && since > 0.1) { snapNext(); st.changed = true; } else { paint(t); return; } }
+else if (other && st.octN > 0.25) { snapNext(); st.changed = true; }
+else { st.awayT = null; if (r.clarity < 0.7) { paint(t); return; } st.vote = { base: m, n: { 0: 8 } }; follow(m, t, dt); paint(t); return; }
+}
+if (!st.fresh && st.mode === 'name' && st.midi != null && since > 0.17 && r.clarity > 0.85 && H.ok && Math.abs(raw + slip - st.midi) > 0.9) { if (t - (st.upT ??= t) > 0.25) { snapNext(); st.changed = true; } } else if (r.clarity > 0.85) st.upT = null;
+const faint = same && (r.clarity < 0.8 || !st.fresh && st.mode === 'name') ? [slip, 0, 12, 19.02, -12].map((o) => raw + o).find((v) => Math.abs(v - st.midi) < 0.6) : null;
+st.slip = slip; st.five.push(faint ?? (comb ? raw : since > 0.09 ? ringVote(st.vote, raw + slip) : raw)); if (st.five.length > 5) st.five.shift();
+const midi = median(st.five), real1 = midiOf(st.hz, ref); if ([0, 12, -12, 19.02, -19.02].some((k) => Math.abs(real1 + k - midi) < 0.7)) st.hz = ref * 2 ** ((midi - 69) / 12);
+st.midi = midi; st.midiT = t;
+let hit = locked ? readTapped(midi, locked, list, st.warned >= 2) : nameString(midi, list, { ticked: (n) => done.has(n), last: st.last, first: st.first });
+if (!locked && st.want && !done.has(st.want.n)) { hit = expected(hit, midi, st.want, { first: st.first, last: st.last, again: st.again, all: list, ticked: (n) => done.has(n) }); if (hit.instead && st.againT !== st.onsetT) { st.againT = st.onsetT; st.again++; } }
+const low = hit.kind === 'name' && otherLow(midi, hit.s, st); if (low) hit = { kind: 'low', s: hit.s, low };
+if (!locked && cur && st.mode === 'name' && !st.fresh) { const c = (midi - cur.midi) * 100; if (Math.abs(c - st.target) <= 60 && Math.abs(c) <= 400) hit = { kind: 'name', s: cur, cents: c }; }
+let show = hit.kind === 'name';
+if (st.fresh && Math.max(...st.five) - Math.min(...st.five) > 0.35) { st.nameT = st.oddT = null; st.voiceT = null; paint(t); return; }
+if (st.fresh && st.clear < 0.9) { st.voiceT ??= t; if (t - st.voiceT < 0.3) { paint(t); return; } } else st.voiceT = null;
+if (show) { st.oddT = null; if (st.fresh ? st.doubt || Math.abs(hit.cents) > 48 : st.mode !== 'name' || !cur || hit.s.n !== cur.n) { if (st.nameN !== hit.s.n) { st.nameN = hit.s.n; st.nameT = null; } st.nameT ??= t; const unsure = st.fresh && st.doubt; show = t - st.nameT >= (!unsure && since < 0.3 && Math.abs(hit.cents) <= 48 ? 0.04 : 0.12); } else st.nameT = null; }
+else { st.nameT = null; st.oddT ??= t; if (t - st.oddT >= (hit.kind === 'far' && t - st.shownT < LINGER ? 0.5 : 0.07) && since > 0.16) { st.fresh = st.changed = false; setMode(hit); st.shownT = t; if (hit.kind === 'ask') st.disp = hit.cents; } }
+if (show) {
+if (st.mode !== 'name') setMode(hit);
+st.fresh = st.changed = false; st.nameT = null; st.shownT = t;
+if (!cur || hit.s.n !== cur.n) { st.goodSince = st.tickT = null; cur = hit.s; renderStrings(); }
+st.target = hit.cents; st.heardOnce = true;
+if (since > 0.3) { st.last[cur.n] = st.target; st.first[cur.n] ??= st.target; if (!locked && !st.offer && since > 0.6 && !st.asking1) { st.asking1 = true; offerRef(); } }
+if (snapPending || st.disp == null) { st.calm = {}; snapPending = false; }
+st.disp = steady(st.calm ||= {}, st.target, dt);
+}
+}
+paint(t);
+}
+function follow(m, t, dt) {
+st.five.push(m); if (st.five.length > 5) st.five.shift(); st.midi = median(st.five); st.midiT = st.shownT = t; st.hz = ref * 2 ** ((st.midi - 69) / 12);
+const s = locked || cur; st.target = (st.midi - s.midi) * 100; st.last[s.n] = st.target; st.disp = steady(st.calm ||= {}, st.target, dt);
+}
+function setMode(h) {
+st.opts = h.opts || [];
+if (h.kind === 'ask' && st.mode === 'ask' && st.askT === st.onsetT) { paintAnswers(); return; }
+const was = st.mode, one = st.other && st.other.n; st.askT = st.onsetT; st.mode = h.kind; st.other = h.other || null; st.low = h.low;
+if (was === h.kind && one === (st.other && st.other.n) && (h.kind !== 'ask' || (cur && cur.n === h.s.n))) return;
+if (h.kind !== 'name') { st.goodSince = null; st.disp = null; }
+if (h.kind === 'ask') cur = h.s;
+document.body.classList.toggle('asking', h.kind === 'ask'); paintAnswers(); renderStrings();
+}
+function paintAnswers() {
+const o = st.mode === 'ask' ? st.opts : [], key = o.map((s) => s.n + ':' + s.midi).join() + lang; if ($('answers').dataset.k === key) return;
+$('answers').dataset.k = key; $('answers').hidden = o.length < 2; $('answers').innerHTML = o.map((s) => `<button class="ghost" data-n="${s.n}"><b>${NOTE_AR[s.midi]}</b> <span>${goalHz(s).toFixed(1)}</span></button>`).join('');
+}
+const dial = { k: 0, W: 0, H: 0, x: null }, SPAN = 50 * Math.PI / 180, INK = [42, 29, 18], AMBER = [201, 138, 23], GREEN = [47, 138, 76];
+const mix = (a, b, p) => a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, p))));
+const tone = (c) => { const a = Math.abs(c); return a <= 5 ? GREEN : a <= 20 ? mix(GREEN, AMBER, (a - 5) / 6) : mix(AMBER, INK, (a - 20) / 60); };
+const css = (c, a = 1) => `rgba(${c.join()},${a})`;
+function pen() {
+const el = $('dial'), W = el.clientWidth, H = el.clientHeight, q = Math.min(3, devicePixelRatio || 1), top = mode === 'free' ? 24 : 8; if (!W) return null;
+if (dial.W !== W || dial.H !== H) { dial.W = W; dial.H = H; el.width = W * q; el.height = H * q; dial.x = el.getContext('2d'); }
+const x = dial.x, R = (W / 2 - 12) / Math.sin(SPAN), cx = W / 2, cy = R + top, at = (a, r) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, W, H); x.lineCap = 'round'; x.textAlign = 'center'; x.textBaseline = 'middle';
+return { x, W, H, R, cx, cy, at, line: (a, r0, r1, w, col) => { x.beginPath(); x.moveTo(...at(a, r0)); x.lineTo(...at(a, r1)); x.lineWidth = w; x.strokeStyle = col; x.stroke(); }, arc: (a0, a1, w, col) => { x.beginPath(); x.arc(cx, cy, R, a0 - Math.PI / 2, a1 - Math.PI / 2); x.lineWidth = w; x.strokeStyle = col; x.stroke(); } };
+}
+function drawDial(mid, c, goals, dt, live, u) {
+const p = pen(); if (!p) return; const { x, W, H, R, cx, cy, at, line, arc } = p;
+const far = c == null ? 60 : Math.max(4, Math.abs(c)), want = goals ? SPAN / 420 : (SPAN * needle(far)) / far;
+dial.k = !dial.k || u != null ? want : dial.k + (want - dial.k) * (1 - Math.exp(-dt / 0.08));
+const k = dial.k;
+arc(-SPAN, SPAN, 2, '#d9c8ab');
+const perHz = (k * R * 1731.23) / mid, step = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50].find((s) => s * perHz >= 46) || 100, sm = step / 5, angle = (h) => k * 1200 * Math.log2(h / mid);
+const lo = mid * 2 ** (-SPAN / k / 1200), hi = mid * 2 ** (SPAN / k / 1200);
+for (let i = Math.ceil(lo / sm); i * sm <= hi; i++) { const h = i * sm, a = angle(h), big = i % 5 === 0, edge = Math.min(1, (SPAN - Math.abs(a)) / 0.1);
+line(a, R - (big ? 15 : 8), R - 1, big ? 2 : 1, css(INK, (big ? 0.55 : 0.28) * edge));
+const at0 = c == null ? 9 : Math.max(-SPAN, Math.min(SPAN, k * c)); if (big && Math.abs(a) * R > (goals ? -1 : 24) && Math.abs(a - at0) * R > 20) { x.fillStyle = css(INK, 0.7 * edge); x.font = '600 13px Archivo, system-ui, sans-serif'; x.fillText(String(+h.toFixed(1)), ...at(a, R - 29)); } }
+if (goals) for (const g of goals) { const a = angle(g.hz); if (Math.abs(a) < SPAN) line(a, R - 20, R + 5, 5, css(AMBER)); }
+else { arc(-5 * k, 5 * k, 12, css(GREEN, 0.28)); line(0, R - 22, R + 5, 4, css(GREEN)); }
+if (c == null) { st.pos = null; return; }
+const a = Math.max(-SPAN, Math.min(SPAN, k * c)), col = goals ? INK : tone(c), al = 0.3 + 0.7 * live; st.pos = 50 + (50 * a) / SPAN;
+if (!goals) arc(Math.min(0, a), Math.max(0, a), 4, css(col, 0.35 * live));
+const tip = at(a, R - 4), low = (cy - (H - 14)) / Math.cos(a); x.beginPath(); x.moveTo(...tip); const s = 5 / low; x.lineTo(...at(a - s, low)); x.lineTo(...at(a + s, low)); x.closePath(); x.fillStyle = css(col, al); x.fill();
+x.beginPath(); x.arc(...at(a, low), 5 + 5 * st.lvl, 0, 7); x.fill();
+}
+function glide(to, dt, near = 0.12, n = st.show) { if (n.u == null) { n.u = to; n.v = 0; return to; } for (let left = dt; left > 1e-6; left -= 1 / 240) { const h = Math.min(left, 1 / 240), w = Math.abs(to - n.u) > near ? 24 : 60; n.v += (w * w * (to - n.u) - 2 * w * n.v) * h; n.u += n.v * h; } return n.u; }
+const due = (t, hz) => t - (st.numT ?? -9) > 0.07 || t < st.numT || !(Math.abs(Math.log2(hz / st.numHz)) < 0.0025);
+const LINGER = 5;
+let shown = {};
+const put = (id, v) => { if (shown[id] !== v) { shown[id] = v; $(id).innerHTML = v; } };
+function drawString(t) {
+const dt = Math.min(0.1, Math.max(0, t - (st.paintT ?? t)));
+if (st.mode !== 'name' && t - st.lastVoiced > (st.mode === 'far' ? 2.5 : 15)) setMode({ kind: 'name' });
+const odd = st.mode !== 'name', heard = Math.max(st.shownT, st.lastVoiced), silent = t - (odd ? heard : st.shownT) > LINGER, c = st.disp, say = $('say'), all = strings().every((s) => done.has(s.n));
+st.lvl = Math.max(0, Math.min(1, ((st.dbs.length ? st.dbs[st.dbs.length - 1][1] : -90) - st.floor - 4) / 30));
+st.live = (st.live ?? 0) + ((silent ? 0 : 1) - (st.live ?? 0)) * (1 - Math.exp(-dt / (silent ? 0.25 : 0.05)));
+const say1 = (text, cls) => { const w = text + '|' + cls; if (st.word === w) { st.wordT = null; return; } st.wordT ??= t; if (text && st.word && st.word !== '|' && t - st.wordT < 0.12) return; st.word = w; st.wordT = null; say.textContent = text; say.className = 'say ' + cls; };
+const near = c == null ? 99 : Math.abs(c), good = !odd && !silent && !st.changed && near <= (st.tickT != null ? 10 : st.good ? 7 : 5); st.good = good; document.body.classList.toggle('good', good); document.body.classList.toggle('faded', silent);
+if (bare(t)) { if (due(t, bare(t))) { st.numT = t; st.numHz = bare(t); put('now', bare(t).toFixed(1)); } $('now').style.color = ''; put('goal', ''); st.goodSince = null; drawDial(bare(t), 0, [], dt, 1); say1('', ''); return; }
+const s = locked || cur, live = t - (st.heardT ?? -9) < 0.12 ? st.hz : 0, moved = live && c != null && s && st.fresh && Math.abs(1200 * Math.log2(live / goalHz(s)) - c) > 40;
+const named = !odd && c != null && s && !moved, hz = named && !st.changed ? goalHz(s) * 2 ** (c / 1200) : st.hz;
+if (!named || due(t, hz)) { st.numT = t; st.numHz = hz; put('now', hz && (named || odd || t - st.lastVoiced < (st.want ? 0.5 : LINGER)) ? hz.toFixed(1) : '–'); } $('now').style.color = named && !silent ? css(tone(c)) : '';
+if (odd) {
+st.goodSince = null; const G = st.mode === 'ask' ? st.opts.map((o) => ({ hz: goalHz(o) })) : [];
+put('goal', ''); drawDial(st.hz || 146.8, glide(0, dt) * 420, G, dt, st.live);
+say1(st.mode === 'ask' ? tr(st.opts.length > 1 ? 'askTwo' : 'askString') : st.mode === 'other' ? tr('otherString', { m: st.other.n, n: locked ? locked.n : '' }) : st.mode === 'low' ? tr('lowOther', { note: lang === 'ar' ? NOTE_AR[st.low] : LAT[st.low], n: 6 }) : tr('notOpen'), 'ask'); return;
+}
+const wait = locked || (st.want && !done.has(st.want.n) ? st.want : null);
+if (!named) { if (wait) { put('goal', `<b>${NOTE_AR[wait.midi]}</b><bdi>${goalHz(wait).toFixed(1)}</bdi>`); const c = live && !st.ringing ? 1200 * Math.log2(live / goalHz(wait)) : null, near = c != null && Math.abs(c) < 600; if (near) { const u = glide(needle(c), dt); drawDial(goalHz(wait), unneedle(u), null, dt, 1, u); } else drawDial(goalHz(wait), null, null, dt, 1); } else { put('goal', ''); drawDial(st.hz || 146.8, st.hz && t - st.lastVoiced < LINGER ? 0 : null, [], dt, 1); }
+say1(moved ? '' : wait ? tr('next', { n: wait.n }) : tr('pluck'), ''); return; }
+put('goal', `<b>${NOTE_AR[s.midi]}</b><bdi>${goalHz(s).toFixed(1)}</bdi>`); const u = glide(needle(c), dt); drawDial(goalHz(s), unneedle(u), null, dt, st.live, u);
+if (st.changed || !st.good && (st.stood || 0) < (t - (st.heardT ?? -9) < 0.25 ? 0.3 : 0.6)) { say1('', ''); return; }
+const a = Math.abs(c), ok = st.good;
+if (!all && done.has(s.n) && a <= 10 && t - st.onsetT > 0.7 && (st.tickT != null ? t - st.tickT > 0.6 : t - st.shownT > 1.5)) { goOn(); return; }
+if (silent) { say1(all ? tr('allDone') : a <= 7 ? '✓' : tr('pluckAgain'), all || a <= 7 ? 'good' : ''); st.goodSince = null; return; }
+say1(ok ? (all ? tr('allDone') : '✓ ' + tr('inTune')) : c < 0 ? tr(a > 25 ? 'tightenMore' : 'tighten') : tr(a > 25 ? 'loosenMore' : 'loosen'), ok ? 'good' : a <= 20 ? 'near' : '');
+if (t - st.shownT > 0.1) st.goodSince = st.badT = null;
+else if (a <= 5) { st.badT = null; st.goodSince ??= t; if (t - st.goodSince > 0.35 && st.stood > 0.5 && st.onsetT >= st.lockAt) { st.tickT ??= t; if (!done.has(cur.n)) { done.add(cur.n); renderStrings(); } } }
+else { st.goodSince = null; if (a <= 10) st.badT = null; else if (t - (st.badT ??= t) > 0.25 && t - st.onsetT > 0.6 && done.delete(cur.n)) renderStrings(); }
+}
+function free(t, dt, r, sounding, onset, slip, comb, okay) {
+const F = st.f; if (onset) { st.onsetT = t; F.cand = null; F.vote = {}; }
+if (sounding) {
+const since = t - st.onsetT, raw = midiOf(r.hz, ref); st.lastVoiced = t;
+const kin = F.m == null || t - F.t > 2.5 ? null : [slip, 0, 12, 19.02, -12].map((o) => raw + o).find((v) => Math.abs(v - F.m) < 0.9), other = kin != null && since > 0.17 && r.clarity > 0.9 && Math.abs(raw + slip - F.m) > 0.9;
+if (!other) F.octT = null; let m = null;
+if (kin != null && !(other && t - (F.octT ??= t) > (comb && okay ? 0.06 : 0.2))) { F.cand = null; if (r.clarity > 0.6) m = kin; }
+else if (since > 0.09 && r.clarity > 0.84) { const v = comb ? raw : ringVote(F.vote, raw + slip); if (F.cand == null || Math.abs(v - F.cand) > 0.5) { F.cand = v; F.candT = t; } else if (t - F.candT > 0.045) { m = v; F.five = []; F.calm = {}; F.octT = null; } }
+if (m != null) { F.five.push(m); if (F.five.length > 5) F.five.shift(); F.m = st.midi = median(F.five); F.t = st.midiT = st.shownT = t; F.v = steady(F.calm ||= {}, F.m * 100, dt) / 100; }
+}
+paintFree(t, dt);
+}
+function drawNotes(t, dt) {
+const F = st.f, have = F.m != null, silent = !have || t - F.t > LINGER; st.lvl = Math.max(0, Math.min(1, ((st.dbs.length ? st.dbs[st.dbs.length - 1][1] : -90) - st.floor - 4) / 30));
+st.live = (st.live ?? 0) + ((silent ? 0 : 1) - (st.live ?? 0)) * (1 - Math.exp(-dt / (silent ? 0.25 : 0.05)));
+if (bare(t)) { if (due(t, bare(t))) { st.numT = t; st.numHz = bare(t); put('now', bare(t).toFixed(1)); } put('goal', ''); put('say', ''); drawFree(midiOf(bare(t), ref), dt); return; }
+if (!have) { put('now', '–'); put('goal', ''); put('say', tr('pluckAny')); $('say').className = 'say'; $('now').style.color = ''; drawFree(null, dt); return; }
+if (F.n == null || Math.abs(F.v - F.n) > 0.55) F.n = Math.round(F.v);
+const s = strings().find((q) => q.midi === F.n) || null, c = (F.v - F.n) * 100, good = !silent && !!s && Math.abs(c) <= (F.good ? 7 : 5), cell = s && !silent ? s.n : null; F.good = good;
+if (st.cell !== cell) { st.cell = cell; renderStrings(); }
+document.body.classList.toggle('good', good); document.body.classList.toggle('faded', silent);
+const hz = ref * 2 ** ((F.v - 69) / 12); if (due(t, hz)) { st.numT = t; st.numHz = hz; put('now', hz.toFixed(1)); }
+$('now').style.color = s && !silent ? css(tone(c)) : ''; $('goal').classList.toggle('dim', !s);
+put('goal', `<b>${NOTES_AR[((F.n % 12) + 12) % 12]}</b><bdi>${(ref * 2 ** ((F.n - 69) / 12)).toFixed(1)}</bdi>`);
+put('say', silent ? tr('pluckAny') : s ? (good ? '✓ ' : '') + tr('stringN', { n: s.n }) : ''); $('say').className = 'say' + (good ? ' good' : '');
+drawFree(glide(F.v, dt, 1, F.show), dt, s ? tone((F.show.u - F.n) * 100) : INK, good);
+}
+function drawFree(m, dt, col = INK, good = false) {
+const p = pen(); if (!p) return; const { x, R, cx, cy, H, at, line, arc } = p, own = strings(); st.fpos = m; st.pos = null; arc(-SPAN, SPAN, 2, '#d9c8ab');
+const z = SPAN * lens(5); arc(-z, z, 12, css(good ? GREEN : INK, good ? 0.45 : 0.1));
+if (m != null) {
+x.direction = 'rtl';
+for (let i = Math.ceil((m - 2.5) * 10); i <= (m + 2.5) * 10; i++) {
+const d = i * 10 - m * 100, a = SPAN * lens(d), edge = Math.min(1, (SPAN - Math.abs(a)) / 0.12) * (0.35 + 0.65 * st.live), n = i / 10, s = i % 10 === 0 && own.find((q) => q.midi === n);
+if (i % 10) { if (Math.abs(d) < 75) line(a, R - 8, R - 1, 1, css(INK, 0.28 * edge)); continue; }
+const on = s && good && Math.abs(d) < 30, c = s ? (on ? GREEN : [107, 63, 31]) : INK; line(a, R - (s ? 22 : 15), R + (s ? 5 : -1), s ? 5 : 2, css(c, (s ? 1 : 0.5) * edge));
+const room = Math.max(0, Math.min(1, (0.9 * SPAN - Math.abs(a)) / 0.08));
+if (s) { x.fillStyle = css(c, edge * room); x.font = '700 13px Archivo, system-ui, sans-serif'; x.fillText(String(s.n), ...at(a, R + 15)); }
+if (Math.abs(a) * R > 26 && room > 0) { x.fillStyle = css(c, (s ? 1 : 0.7) * edge * room); x.font = `${s ? 700 : 600} 17px "Noto Naskh Arabic", "Geeza Pro", serif`; x.fillText(NOTES_AR[((n % 12) + 12) % 12], ...at(a, R - 34)); x.font = '600 11px Archivo, system-ui, sans-serif'; x.fillText((ref * 2 ** ((n - 69) / 12)).toFixed(0), ...at(a, R - 52)); }
+}
+x.direction = 'ltr';
+}
+const low = cy - (H - 14); x.fillStyle = css(col, 0.3 + 0.7 * (m == null ? 0 : st.live)); x.beginPath(); x.moveTo(...at(0, R - 4)); x.lineTo(...at(-5 / low, low)); x.lineTo(...at(5 / low, low)); x.closePath(); x.fill(); x.beginPath(); x.arc(cx, cy - low, 5 + 5 * st.lvl, 0, 7); x.fill();
+}
+applyLang(); setWay(mode);
+(async () => { try { if ((await navigator.permissions.query({ name: 'microphone' })).state === 'granted') { await openMic(); if (ctx.state === 'running') { $('startView').hidden = true; $('tuneView').hidden = false; } } } catch (_) {} })();
+})();</script>
+</body>
+</html>
